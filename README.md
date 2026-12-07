@@ -1,4 +1,11 @@
 # 🎯 IELTS Mock Desk
+![Made with HTML, CSS and JavaScript](https://img.shields.io/badge/made%20with-HTML%20%7C%20CSS%20%7C%20JS-1B2F52)
+![No install needed](https://img.shields.io/badge/install-none-2E7D5B)
+![Works offline](https://img.shields.io/badge/works-offline-FFB000)
+
+**Practise like it's exam day.** A simple website for the **IELTS Academic** test, with timed sections, automatic marking and a progress chart, all in a single file.
+
+👉 **Try it:** https://rosemerypauline.github.io/Ielts-Mock-desk/
 
 - 📖 **Reading:** split screen like the computer test, with a timer and highlighter
 - 🎧 **Listening:** a script read aloud **once**, just like the real exam
@@ -45,6 +52,10 @@ Raw scores are scaled to 40 and converted with commonly published tables. Treat 
 - [ ] Speaking practice timer
 - [ ] Full 40-question sample tests
 - [ ] Vocabulary notebook
+      
+## 💡 Why I built this
+
+Most IELTS practice means a paper book, a phone timer and a lot of guessing about your score. I wanted one place that times me like the real test, marks my answers instantly and shows whether I am actually improving.
 
 ## 📄 Copyright
 Please don't add copyrighted Cambridge passages, questions, audio or answer keys to this public repository.
