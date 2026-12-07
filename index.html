@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Academic Mock Desk</title>
+<style>
+:root{--bg:#EEF1F5;--panel:#fff;--ink:#17202C;--mute:#5B6676;--line:#CBD3DE;--navy:#1B2F52;--hi:#FFE066;--ok:#1F7A55;--bad:#B3342B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10151D;--panel:#19212C;--ink:#E8ECF2;--mute:#9AA6B6;--line:#2C3747;--navy:#7FA6E8;--hi:#6B5A00;--ok:#52C294;--bad:#F0776D;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:.7rem 1.2rem;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;position:sticky;top:0;z-index:5}
+@media (prefers-color-scheme:dark){header{background:#0B1018;border-bottom:1px solid var(--line)}}
+header h1{font:700 1.05rem Georgia,serif;margin:0}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}
+nav button{background:transparent;color:#fff;border:1px solid transparent;border-radius:4px;padding:.35rem .8rem;font:inherit;cursor:pointer}
+nav button[aria-current=true]{border-color:#fff;background:rgba(255,255,255,.14)}
+#timer{margin-left:auto;font:700 1.3rem ui-monospace,Consolas,monospace;min-width:5.5ch;text-align:right}
+main{max-width:1200px;margin:1rem auto;padding:0 1rem 3rem}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:4px;padding:.5rem 1rem;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{color:#0B1018}}
+.btn.alt{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #3B82F6;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem}
+.pane.scroll{max-height:76vh;overflow:auto}
+.passage{font:1.05rem/1.7 Georgia,"Times New Roman",serif;max-width:68ch}
+.passage p{margin:.2rem 0 .9rem}
+.passage b.k{font-family:system-ui,sans-serif;margin-right:.4rem}
+mark{background:var(--hi);color:inherit}
+.q{padding:.6rem 0;border-bottom:1px solid var(--line)}
+.q:last-child{border:0}
+.q .n{font-weight:700;margin-right:.4rem}
+.q input[type=text]{border:1px solid var(--line);background:transparent;border-radius:4px;padding:.2rem .5rem;width:11rem}
+.q label{display:block;margin:.15rem 0}
+.q select{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.2rem}
+.res{font-size:.92rem;margin-top:.3rem}
+.q.right .res{color:var(--ok)}.q.wrong .res{color:var(--bad)}
+.score{font:700 1.5rem Georgia,serif}
+.note{color:var(--mute);font-size:.9rem}
+table{border-collapse:collapse;margin:.6rem 0}
+th,td{border:1px solid var(--line);padding:.3rem .8rem;text-align:right}
+th:first-child,td:first-child{text-align:left}
+textarea{width:100%;min-height:300px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.8rem;font:1.02rem/1.6 Georgia,serif;resize:vertical}
+.crit{display:grid;grid-template-columns:1fr auto;gap:.4rem .8rem;align-items:center;margin:.6rem 0}
+.hist{width:100%}
+.hist td,.hist th{text-align:left}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>IELTS Academic Mock Desk</h1>
+  <nav id="nav"></nav>
+  <div id="timer" role="timer" aria-live="off">--:--</div>
+</header>
+<main id="app"></main>
+
+<script>
+/* ===================== DATA (edit or add your own tests here) ===================== */
+const READING = [{
+  title: "Farming above the city",
+  minutes: 20,
+  passage: [
+    ["A","In the 2010s, a small number of cities began to look at their rooftops not as wasted space but as land. Montreal, Singapore and New York were among the first to support commercial farms on buildings, hoping to supply fresh vegetables to nearby residents."],
+    ["B","The idea is simple but the engineering is not. A typical roof must be strengthened to carry soil, which can weigh several hundred kilograms per square metre when wet. Many growers therefore use lightweight substitutes such as coconut fibre, or grow plants in nutrient solution without soil at all. This second approach, known as hydroponics, uses up to 90 per cent less water than field cultivation, though it requires a constant electricity supply."],
+    ["C","Supporters claim that rooftop farms reduce the distance food travels, cool buildings in summer and absorb rainwater that would otherwise overload drains. Critics respond that the yields are modest: a rooftop can seldom produce more than a tiny fraction of a city's food. A 2019 survey of twenty farms found that only six covered their costs without public grants."],
+    ["D","Even so, researchers who study the sector argue that its value lies elsewhere. Several farms now run training programmes for unemployed young people, and others work with schools to teach children where food comes from. Some also sell herbs and salad leaves to restaurants in the same building, which cuts delivery costs almost to zero."]
+  ],
+  groups: [
+    {head:"Questions 1–5: Do the statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.", qs:[
+      {t:"tfng",q:"Montreal was the first city to allow farms on rooftops.",a:"NOT GIVEN"},
+      {t:"tfng",q:"The weight of soil can mean a roof needs strengthening.",a:"TRUE"},
+      {t:"tfng",q:"Hydroponic systems can operate without a constant electricity supply.",a:"FALSE"},
+      {t:"tfng",q:"Most of the farms in the 2019 survey were financially independent.",a:"FALSE"},
+      {t:"tfng",q:"Rooftop farms in cold climates produce lower yields than those in warm climates.",a:"NOT GIVEN"}]},
+    {head:"Questions 6–8: Complete the sentences. Choose ONE WORD ONLY from the passage.", qs:[
+      {t:"fill",q:"Growers use lightweight material such as ______ fibre instead of soil.",a:"coconut"},
+      {t:"fill",q:"Rooftop farms absorb ______ that could overload drains.",a:"rainwater"},
+      {t:"fill",q:"Some farms sell herbs and salad leaves to ______ in the same building.",a:"restaurants"}]},
+    {head:"Questions 9–10: Choose the correct letter.", qs:[
+      {t:"mc",q:"According to researchers, the main value of rooftop farms is",o:["A  that they will replace field farming.","B  the training and education they provide.","C  that they make a large profit."],a:"B"},
+      {t:"mc",q:"The main purpose of paragraph B is to",o:["A  compare the costs of different farms.","B  explain technical challenges and some solutions.","C  criticise the use of hydroponics."],a:"B"}]}
+  ]
+}];
+
+const LISTENING = [{
+  title: "Riverside Community Garden – open day talk",
+  script: "Welcome to the Riverside Community Garden open day. My name is Helen Marsh and I coordinate the volunteers. The garden is on Tanner Road, just behind the sports centre. We open every Saturday from nine until one, and in summer we also open on Wednesday evenings. Membership costs thirty-five pounds a year, or twenty pounds for students. Members can borrow tools free of charge, and every member receives a box of seasonal vegetables each month. This year our biggest project is a greenhouse, which we hope to finish by October. To join, please email me. You will need to bring a photo for your membership card. Beginners are very welcome. The most popular activity is the composting workshop, which runs on the first Saturday of every month.",
+  groups: [
+    {head:"Questions 1–6: Complete the notes. Write ONE WORD AND/OR A NUMBER.", qs:[
+      {t:"fill",q:"Location: ______ Road",a:"tanner"},
+      {t:"fill",q:"Saturday opening hours: 9 a.m. until ______",a:"1|one|1pm|1 pm|1 p.m.|13:00"},
+      {t:"fill",q:"Student membership: £ ______ per year",a:"20|twenty"},
+      {t:"fill",q:"Members can borrow ______ free of charge.",a:"tools"},
+      {t:"fill",q:"Biggest project this year: a ______",a:"greenhouse"},
+      {t:"fill",q:"To join, bring a ______ for the membership card.",a:"photo"}]},
+    {head:"Question 7: Choose the correct letter.", qs:[
+      {t:"mc",q:"The most popular activity is",o:["A  the composting workshop.","B  the Wednesday evening session.","C  the vegetable box delivery."],a:"A"}]}
+  ]
+}];
+
+const WRITING = [{
+  title:"Writing set 1",
+  t1:{text:"The table shows the percentage of commuters in one city using each main form of transport in 2000, 2010 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    table:[["","2000","2010","2020"],["Car","62","55","41"],["Bus","20","22","25"],["Train","10","14","19"],["Bicycle","5","7","11"],["Walking","3","2","4"]]},
+  t2:"Some people believe that university students should study only subjects that will help them find a job. Others think students should study whatever interests them. Discuss both views and give your own opinion."
+}];
+
+/* ===================== HELPERS ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RB=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[0,3.5]];
+const LB=[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[0,3.5]];
+const band=(raw,total,tbl)=>{const s=Math.round(raw/total*40);return tbl.find(r=>s>=r[0])[1]};
+let tick=null,left=0,onEnd=null;
+function startTimer(mins,cb){stopTimer();left=mins*60;onEnd=cb;draw();tick=setInterval(()=>{left--;draw();if(left<=0){stopTimer();cb&&cb()}},1000)}
+function stopTimer(){clearInterval(tick);tick=null}
+function draw(){const t=$("#timer");const m=Math.floor(Math.max(left,0)/60),s=Math.max(left,0)%60;t.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");t.style.color=left<300&&tick?"#FFB4AB":""}
+function resetTimer(){stopTimer();$("#timer").textContent="--:--";$("#timer").style.color=""}
+function check(q,v){v=(v||"").trim().toLowerCase();if(q.t==="fill")return q.a.toLowerCase().split("|").includes(v);return v===q.a.toLowerCase()}
+function saveHist(sec,raw,total,b){const h=store.get("ielts_hist",[]);h.unshift({d:new Date().toLocaleString(),sec,raw,total,b});store.set("ielts_hist",h.slice(0,100))}
+
+/* ===================== QUESTION RENDERING ===================== */
+function renderGroups(groups,pre){let n=0;return groups.map((g,gi)=>`<p><b>${esc(g.head)}</b></p>`+g.qs.map((q,qi)=>{n++;const id=`${pre}${gi}_${qi}`;let inp;
+  if(q.t==="tfng")inp=`<select id="${id}" aria-label="Answer ${n}"><option value="">–</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select>`;
+  else if(q.t==="mc")inp=q.o.map(o=>`<label><input type="radio" name="${id}" value="${o[0]}"> ${esc(o)}</label>`).join("");
+  else inp=`<input type="text" id="${id}" autocomplete="off" aria-label="Answer ${n}">`;
+  const text=q.t==="fill"?q.q.replace("______",""):q.q;
+  return `<div class="q" id="w_${id}"><span class="n">${n}</span>${esc(text)} ${q.t==="fill"?inp:""}${q.t!=="fill"?`<div>${inp}</div>`:""}<div class="res"></div></div>`}).join("")).join("")}
+function mark(groups,pre){let raw=0,total=0;groups.forEach((g,gi)=>g.qs.forEach((q,qi)=>{total++;const id=`${pre}${gi}_${qi}`;let v;
+  if(q.t==="mc"){const r=document.querySelector(`input[name="${id}"]:checked`);v=r?r.value:""}else v=$("#"+id).value;
+  const ok=check(q,v);if(ok)raw++;const box=$("#w_"+id);box.classList.add(ok?"right":"wrong");
+  box.querySelector(".res").textContent=ok?"Correct":`Your answer: ${v||"(blank)"} — Correct: ${q.a.split("|")[0]}`}));return{raw,total}}
+
+/* ===================== VIEWS ===================== */
+const views={
+reading(){
+  const customs=store.get("ielts_custom_reading",[]);const all=[...READING,...customs];
+  $("#app").innerHTML=`<div class="bar"><label>Passage <select id="sel">${all.map((t,i)=>`<option value="${i}">${esc(t.title)}</option>`).join("")}</select></label>
+  <button class="btn" id="go">Start timed</button><button class="btn alt" id="hl" aria-pressed="false">Highlighter: off</button><button class="btn alt" id="sub">Submit and mark</button>
+  <button class="btn alt" id="imp">Add your own passage</button></div>
+  <div id="importBox" class="pane hidden" style="margin-bottom:1rem"><p class="note">Paste JSON: <code>{"title":"…","minutes":20,"passage":[["A","text"]],"groups":[{"head":"Questions…","qs":[{"t":"tfng|fill|mc","q":"…","a":"TRUE","o":["A …","B …"]}]}]}</code> Answers for fill can use | for alternatives.</p><textarea id="json" style="min-height:120px;font:13px ui-monospace,monospace"></textarea><p><button class="btn" id="save">Save passage</button> <span id="impmsg" class="note"></span></p></div>
+  <div class="split"><div class="pane scroll passage" id="pass"></div><div class="pane scroll" id="qs"></div></div>
+  <div class="pane" style="margin-top:1rem" id="out" aria-live="polite"></div>`;
+  let cur,hl=false;
+  const load=()=>{cur=all[$("#sel").value];$("#pass").innerHTML=`<h2 style="margin-top:0">${esc(cur.title)}</h2>`+cur.passage.map(p=>`<p><b class="k">${esc(p[0])}</b>${esc(p[1])}</p>`).join("");$("#qs").innerHTML=renderGroups(cur.groups,"r");$("#out").textContent="";resetTimer()};
+  $("#sel").onchange=load;load();
+  const finish=()=>{stopTimer();const{raw,total}=mark(cur.groups,"r");const b=band(raw,total,RB);saveHist("Reading — "+cur.title,raw,total,b);
+    $("#out").innerHTML=`<span class="score">${raw} / ${total}</span> &nbsp; estimated band <b>${b}</b><p class="note">Band is scaled to a 40-question test. Treat it as a guide, not an official score.</p>`};
+  $("#go").onclick=()=>startTimer(cur.minutes||20,finish);$("#sub").onclick=finish;
+  $("#hl").onclick=e=>{hl=!hl;e.target.textContent="Highlighter: "+(hl?"on":"off");e.target.setAttribute("aria-pressed",hl)};
+  $("#pass").onmouseup=()=>{if(!hl)return;const s=getSelection();if(!s.rangeCount||s.isCollapsed)return;try{const m=document.createElement("mark");s.getRangeAt(0).surroundContents(m)}catch(e){}s.removeAllRanges()};
+  $("#pass").ondblclick=e=>{if(hl&&e.target.tagName==="MARK")e.target.replaceWith(...e.target.childNodes)};
+  $("#imp").onclick=()=>$("#importBox").classList.toggle("hidden");
+  $("#save").onclick=()=>{try{const o=JSON.parse($("#json").value);if(!o.title||!o.passage||!o.groups)throw 0;customs.push(o);store.set("ielts_custom_reading",customs);views.reading()}catch(e){$("#impmsg").textContent="Invalid JSON. Check the format."}};
+},
+listening(){
+  const t=LISTENING[0];
+  $("#app").innerHTML=`<div class="pane"><h2 style="margin-top:0">${esc(t.title)}</h2>
+  <p class="note">In the real test you hear the recording once. This page reads the script aloud with your browser's voice. Press Play once, then answer. For fully authentic practice, use the official Cambridge audio instead and use this page only to mark.</p>
+  <div class="bar"><button class="btn" id="play">Play (once)</button><button class="btn alt" id="sub">Submit and mark</button><button class="btn alt" id="show">Show script</button></div>
+  <div id="qs">${renderGroups(t.groups,"l")}</div><div id="script" class="passage hidden" style="margin-top:1rem"><b>Script</b><p>${esc(t.script)}</p></div><div id="out" aria-live="polite"></div></div>`;
+  let played=false;
+  $("#play").onclick=e=>{if(played){return}played=true;e.target.disabled=true;e.target.textContent="Played";
+    if(!("speechSynthesis" in window)){alert("No speech voice in this browser. Show the script and read it aloud instead.");return}
+    const u=new SpeechSynthesisUtterance(t.script);u.lang="en-GB";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)};
+  $("#show").onclick=()=>$("#script").classList.toggle("hidden");
+  $("#sub").onclick=()=>{speechSynthesis&&speechSynthesis.cancel();const{raw,total}=mark(t.groups,"l");const b=band(raw,total,LB);saveHist("Listening — "+t.title,raw,total,b);
+    $("#out").innerHTML=`<p><span class="score">${raw} / ${total}</span> &nbsp; estimated band <b>${b}</b></p>`};
+},
+writing(){
+  const w=WRITING[0];let task=1;
+  $("#app").innerHTML=`<div class="bar"><button class="btn alt" id="t1" aria-pressed="true">Task 1 (20 min)</button><button class="btn alt" id="t2" aria-pressed="false">Task 2 (40 min)</button><button class="btn" id="go">Start timer</button></div>
+  <div class="split"><div class="pane" id="prompt"></div><div><textarea id="essay" aria-label="Your answer" placeholder="Write your answer here. It saves automatically in this browser."></textarea>
+  <p><span id="wc" class="note">0 words</span></p></div></div>
+  <div class="pane" style="margin-top:1rem"><h3 style="margin-top:0">Self-check against the four criteria</h3><p class="note">Score each criterion honestly (4–9). The overall band is their average. For real feedback, copy the answer and send it to Claude to be marked.</p>
+  <div class="crit" id="crit"></div><p><span class="score" id="avg"></span></p><button class="btn" id="copy">Copy prompt + answer</button> <button class="btn alt" id="clr">Clear answer</button></div>`;
+  const names=()=>task===1?["Task Achievement","Coherence and Cohesion","Lexical Resource","Grammatical Range and Accuracy"]:["Task Response","Coherence and Cohesion","Lexical Resource","Grammatical Range and Accuracy"];
+  const sc=[6,6,6,6];
+  const drawCrit=()=>{$("#crit").innerHTML=names().map((n,i)=>`<label for="c${i}">${n}</label><select id="c${i}">${[4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9].map(v=>`<option ${v==sc[i]?"selected":""}>${v}</option>`).join("")}</select>`).join("");
+    names().forEach((_,i)=>$("#c"+i).onchange=e=>{sc[i]=+e.target.value;avg()});avg()};
+  const avg=()=>{const a=sc.reduce((x,y)=>x+y,0)/4;$("#avg").textContent="Self-estimated band: "+(Math.round(a*2)/2)};
+  const load=()=>{const key="ielts_essay"+task;$("#essay").value=store.get(key,"");
+    $("#prompt").innerHTML=task===1?`<h3 style="margin-top:0">Writing Task 1</h3><p>You should spend about 20 minutes on this task. Write at least 150 words.</p><p>${esc(w.t1.text)}</p><table>${w.t1.table.map((r,i)=>"<tr>"+r.map(c=>i?`<td>${c}${!r.indexOf(c)||c===""?"":"%"}</td>`:`<th>${c}</th>`).join("")+"</tr>").join("")}</table>`:`<h3 style="margin-top:0">Writing Task 2</h3><p>You should spend about 40 minutes on this task. Write at least 250 words.</p><p>${esc(w.t2)}</p><p class="note">Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>`;
+    $("#t1").setAttribute("aria-pressed",task===1);$("#t2").setAttribute("aria-pressed",task===2);count();drawCrit();resetTimer()};
+  const count=()=>{const n=($("#essay").value.trim().match(/\S+/g)||[]).length;const min=task===1?150:250;$("#wc").textContent=n+" words (minimum "+min+")";$("#wc").style.color=n>=min?"var(--ok)":""};
+  $("#essay").oninput=()=>{store.set("ielts_essay"+task,$("#essay").value);count()};
+  $("#t1").onclick=()=>{task=1;load()};$("#t2").onclick=()=>{task=2;load()};
+  $("#go").onclick=()=>startTimer(task===1?20:40,()=>alert("Time is up. Stop writing."));
+  $("#copy").onclick=async()=>{const p=task===1?w.t1.text+"\n"+w.t1.table.map(r=>r.join(" | ")).join("\n"):w.t2;const txt=`IELTS Academic Writing Task ${task}\n\nPrompt: ${p}\n\nMy answer:\n${$("#essay").value}\n\nPlease mark this against the four IELTS criteria and give a band estimate.`;
+    try{await navigator.clipboard.writeText(txt);$("#copy").textContent="Copied"}catch(e){$("#essay").select()}setTimeout(()=>$("#copy").textContent="Copy prompt + answer",1500)};
+  $("#clr").onclick=()=>{if(confirm("Clear this answer?")){$("#essay").value="";store.set("ielts_essay"+task,"");count()}};
+  load();
+},
+marker(){
+  const types=["TFNG","YNNG","Matching headings","Matching information","Multiple choice","Completion","Map labelling","Other"];
+  const fld="border:1px solid var(--line);background:transparent;border-radius:4px;padding:.2rem .5rem";
+  $("#app").innerHTML=`<div class="pane"><h2 style="margin-top:0">Book Marker</h2><div class="bar">
+  <label>Book <input id="bk" type="text" value="Cambridge 20" style="${fld};width:10rem"></label>
+  <label>Test <select id="ts">${[1,2,3,4].map(n=>`<option>Test ${n}</option>`).join("")}</select></label>
+  <label>Section <select id="sc"><option>Reading</option><option>Listening</option></select></label>
+  <button class="btn alt" id="tm">Start timer</button></div>
+  <p class="note">Do the test in your own book, then type your answers here. Paste the answer key from your book below, one answer per line in order (use | for alternatives). It is saved on this device.</p>
+  <div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.4rem"></div>
+  <p><b>Answer key</b></p><textarea id="key" style="min-height:140px;font:14px ui-monospace,monospace" aria-label="Answer key, one per line"></textarea>
+  <p><button class="btn" id="mk">Mark</button></p><div id="out" aria-live="polite"></div></div>`;
+  $("#grid").innerHTML=Array.from({length:40},(_,i)=>`<label style="display:flex;gap:.4rem;align-items:center"><b style="min-width:1.8rem">${i+1}</b><input class="ans" type="text" autocomplete="off" style="${fld};width:100%" aria-label="Answer ${i+1}"></label>`).join("");
+  const kn=()=>`ielts_key_${$("#bk").value}|${$("#ts").value}|${$("#sc").value}`;
+  const loadKey=()=>{$("#key").value=store.get(kn(),"")};
+  ["bk","ts","sc"].forEach(i=>$("#"+i).onchange=loadKey);loadKey();
+  $("#key").oninput=()=>store.set(kn(),$("#key").value);
+  $("#tm").onclick=()=>startTimer($("#sc").value==="Reading"?60:40,()=>alert("Time is up."));
+  $("#mk").onclick=()=>{stopTimer();const keys=$("#key").value.split("\n").map(s=>s.trim()).filter(Boolean);
+    if(keys.length<40){$("#out").innerHTML=`<p class="note">The key has ${keys.length} lines. Paste all 40 answers first.</p>`;return}
+    const ans=[...document.querySelectorAll(".ans")].map(i=>i.value.trim());let raw=0;const wrong=[];
+    ans.forEach((a,i)=>{const ok=keys[i].toLowerCase().split("|").map(s=>s.trim()).includes(a.toLowerCase());if(ok)raw++;else wrong.push([i+1,a,keys[i].split("|")[0]])});
+    const b=band(raw,40,$("#sc").value==="Reading"?RB:LB);saveHist(`${$("#bk").value} ${$("#ts").value} — ${$("#sc").value}`,raw,40,b);
+    $("#out").innerHTML=`<p><span class="score">${raw} / 40</span> &nbsp; estimated band <b>${b}</b></p><p class="note">Estimate only, not an official score.</p>`+
+    (wrong.length?`<h3>Wrong answers: tag the question type</h3><table class="hist"><tr><th>#</th><th>Yours</th><th>Key</th><th>Type</th></tr>${wrong.map(w=>`<tr><td>${w[0]}</td><td>${esc(w[1]||"(blank)")}</td><td>${esc(w[2])}</td><td><select class="ty"><option value="">–</option>${types.map(t=>`<option>${t}</option>`).join("")}</select></td></tr>`).join("")}</table><div id="sum"></div>`:`<p>Perfect score.</p>`);
+    document.querySelectorAll(".ty").forEach(s=>s.onchange=()=>{const c={};document.querySelectorAll(".ty").forEach(x=>{if(x.value)c[x.value]=(c[x.value]||0)+1});
+      $("#sum").innerHTML="<p><b>Mistakes by type:</b> "+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(e=>`${e[0]} (${e[1]})`).join(", ")+"</p>"})};
+},
+progress(){
+  const h=store.get("ielts_hist",[]);
+  $("#app").innerHTML=`<div class="pane"><h2 style="margin-top:0">Your results</h2>${h.length?chart(h)+`<table class="hist"><tr><th>Date</th><th>Section</th><th>Score</th><th>Band</th></tr>${h.map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.sec)}</td><td>${r.raw}/${r.total}</td><td>${r.b}</td></tr>`).join("")}</table><button class="btn alt" id="clr">Clear history</button>`:`<p>No results yet. Finish a Reading or Listening test and it will appear here.</p>`}</div>
+  <div class="pane" style="margin-top:1rem"><h3 style="margin-top:0">Weekly routine</h3><p>Two full timed sections, one Writing Task 2 plus one Task 1, a vocabulary review, and a Speaking recording. After each mock, list every wrong answer by question type. Repeat the types you miss most.</p></div>`;
+  const c=$("#clr");if(c)c.onclick=()=>{if(confirm("Delete all results?")){store.set("ielts_hist",[]);views.progress()}};
+}};
+
+const tabs=[["reading","Reading"],["listening","Listening"],["writing","Writing"],["marker","Book Marker"],["progress","Progress"]];
+function chart(h){const ser=p=>h.filter(r=>r.sec.startsWith(p)).reverse().map(r=>r.b);
+  const x=(i,n)=>n<2?300:40+i*(520/(n-1)),y=b=>150-(b-3.5)/5.5*130;
+  const line=(a,c)=>a.length?`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${a.map((b,i)=>x(i,a.length)+","+y(b)).join(" ")}"/>`+a.map((b,i)=>`<circle cx="${x(i,a.length)}" cy="${y(b)}" r="3.5" fill="${c}"/>`).join(""):"";
+  const g=[5,6,7,8,9].map(b=>`<line x1="40" x2="570" y1="${y(b)}" y2="${y(b)}" stroke="var(--line)"/><text x="8" y="${y(b)+4}" font-size="11" fill="var(--mute)">${b}</text>`).join("");
+  return `<svg viewBox="0 0 600 170" style="width:100%;max-width:640px" role="img" aria-label="Band estimates over time">${g}${line(ser("Reading"),"var(--navy)")}${line(ser("Listening"),"var(--ok)")}</svg><p class="note"><b style="color:var(--navy)">Reading</b> and <b style="color:var(--ok)">Listening</b> bands, oldest to newest.</p>`}
+function go(k){resetTimer();speechSynthesis&&speechSynthesis.cancel();$("#nav").innerHTML=tabs.map(t=>`<button data-k="${t[0]}" ${t[0]===k?'aria-current="true"':""}>${t[1]}</button>`).join("");
+  $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.k));views[k]();location.hash=k}
+go(tabs.some(t=>"#"+t[0]===location.hash)?location.hash.slice(1):"reading");
+</script>
+</body>
+</html>
